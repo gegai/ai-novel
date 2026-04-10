@@ -1,0 +1,106 @@
+/**
+ * 全局设计变量（Design Tokens）。
+ *
+ * 颜色方案：宣纸质感 + 水墨红点缀
+ * - paper：宣纸底色
+ * - ink：墨色（主文字）
+ * - accent：朱砂红（强调/活跃状态）
+ * - gold：琥珀金（草稿/次要状态）
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── 颜色 ──────────────────────────────────────────────── */
+  --paper:      #f5f0e8;
+  --paper-warm: #ede8de;
+  --paper-deep: #e4ddd0;
+
+  --ink:        #1a1714;
+  --ink-80:     rgba(26, 23, 20, 0.8);
+  --ink-60:     rgba(26, 23, 20, 0.6);
+  --ink-30:     rgba(26, 23, 20, 0.3);
+  --ink-20:     rgba(26, 23, 20, 0.2);
+  --ink-12:     rgba(26, 23, 20, 0.12);
+  --ink-06:     rgba(26, 23, 20, 0.06);
+
+  --accent:     #c4523a;          /* 朱砂红 */
+  --accent-bg:  rgba(196, 82, 58, 0.08);
+  --accent-light: rgba(196, 82, 58, 0.15);
+
+  --gold:       #b8922a;          /* 琥珀金 */
+  --gold-bg:    rgba(184, 146, 42, 0.10);
+
+  --success:    #4a7c59;
+  --success-bg: rgba(74, 124, 89, 0.10);
+
+  /* ── 字体 ──────────────────────────────────────────────── */
+  --font-serif: 'Noto Serif SC', 'STSong', 'SimSun', serif;
+  --font-sans:  'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── 间距 ──────────────────────────────────────────────── */
+  --sidebar-width:  220px;
+  --header-height:  52px;
+
+  /* ── 阴影 ──────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 4px rgba(26, 23, 20, 0.08);
+  --shadow-md: 0 4px 16px rgba(26, 23, 20, 0.10);
+}
+
+/* ── 暗色模式 ──────────────────────────────────────────────── */
+[data-theme='dark'] {
+  --paper:      #14120f;
+  --paper-warm: #1c1915;
+  --paper-deep: #231f1b;
+
+  --ink:        #e8e3d9;
+  --ink-80:     rgba(232, 227, 217, 0.8);
+  --ink-60:     rgba(232, 227, 217, 0.6);
+  --ink-30:     rgba(232, 227, 217, 0.3);
+  --ink-20:     rgba(232, 227, 217, 0.2);
+  --ink-12:     rgba(232, 227, 217, 0.12);
+  --ink-06:     rgba(232, 227, 217, 0.06);
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 滚动条 ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--ink-20);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink-30); }
+
+/* ── 链接 ──────────────────────────────────────────────────── */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── 选中文字 ──────────────────────────────────────────────── */
+::selection {
+  background: var(--accent-light);
+  color: var(--ink);
+}

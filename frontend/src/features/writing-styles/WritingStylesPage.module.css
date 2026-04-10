@@ -1,0 +1,158 @@
+/* 写作风格管理页 */
+
+.root { display: flex; flex: 1; overflow: hidden; }
+
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; color: var(--ink-30); font-size: 14px;
+}
+
+/* ── 左栏 ── */
+.list {
+  width: 220px; flex-shrink: 0;
+  border-right: 1px solid var(--ink-12);
+  background: var(--paper-warm);
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+
+.listHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--ink-12); flex-shrink: 0;
+}
+.listTitle { font-size: 13px; font-weight: 500; color: var(--ink-60); }
+.listActions { display: flex; gap: 6px; }
+
+.iconBtn {
+  width: 24px; height: 24px; border: 1px solid var(--ink-20);
+  background: transparent; color: var(--ink-60); cursor: pointer;
+  font-size: 14px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s;
+}
+.iconBtn:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.iconBtn:disabled { opacity: 0.4; cursor: default; }
+
+.groupLabel {
+  font-size: 10px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--ink-30);
+  padding: 10px 16px 4px;
+}
+
+.styleItem {
+  padding: 10px 16px; cursor: pointer;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--ink-06);
+  transition: all 0.12s;
+}
+.styleItem:hover { background: var(--ink-06); }
+.styleActive { border-left-color: var(--accent); background: var(--accent-bg); }
+
+.styleItemName { font-size: 13px; font-weight: 500; color: var(--ink); }
+.styleItemDesc {
+  font-size: 11px; color: var(--ink-60); margin-top: 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 32px 16px; color: var(--ink-30); font-size: 13px;
+}
+.btnSeed {
+  padding: 6px 14px; background: var(--accent); color: white;
+  border: none; font-size: 12px; cursor: pointer; font-family: var(--font-sans);
+}
+
+/* ── 右栏 ── */
+.detail { flex: 1; overflow-y: auto; min-width: 0; }
+
+.noSelection {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; color: var(--ink-30); font-size: 14px;
+  font-family: var(--font-serif);
+}
+
+/* 详情视图 */
+.styleDetail { padding: 28px 32px; }
+
+.detailHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 24px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.detailName {
+  font-family: var(--font-serif); font-size: 20px; font-weight: 600;
+  color: var(--ink); margin: 0 0 6px;
+}
+
+.typeBadge {
+  display: inline-block; font-size: 11px; padding: 2px 8px;
+  border-radius: 2px; font-weight: 500;
+}
+.badgePreset { background: var(--ink-12); color: var(--ink-60); }
+.badgeCustom { background: var(--accent-bg); color: var(--accent); }
+
+.detailActions { display: flex; gap: 8px; flex-shrink: 0; margin-left: 16px; }
+
+.btnEdit {
+  padding: 5px 12px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 12px; color: var(--ink-60); cursor: pointer; font-family: var(--font-sans);
+  transition: all 0.12s;
+}
+.btnEdit:hover { color: var(--ink); }
+
+.btnDel {
+  padding: 5px 12px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 12px; color: var(--ink-30); cursor: pointer; font-family: var(--font-sans);
+  transition: all 0.12s;
+}
+.btnDel:hover { color: var(--accent); border-color: var(--accent); }
+
+.field { margin-bottom: 20px; }
+.fieldLabel {
+  font-size: 11px; font-weight: 500; color: var(--ink-60);
+  margin-bottom: 8px; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.fieldValue { font-size: 14px; line-height: 1.7; color: var(--ink-80); white-space: pre-wrap; }
+
+.promptBox {
+  background: var(--paper-warm);
+  border: 1px solid var(--ink-12);
+  padding: 14px 16px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* 表单 */
+.form { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.formTitle { font-family: var(--font-serif); font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+
+.formField { display: flex; flex-direction: column; gap: 6px; }
+.formField label { font-size: 12px; font-weight: 500; color: var(--ink-60); }
+
+.labelHint {
+  font-weight: 400; color: var(--ink-30); margin-left: 6px;
+}
+
+.formField input, .formField textarea {
+  border: 1px solid var(--ink-20); background: transparent;
+  font-family: var(--font-sans); font-size: 13px; color: var(--ink);
+  outline: none; padding: 7px 10px; transition: border-color 0.15s;
+}
+.formField input:focus, .formField textarea:focus { border-color: var(--accent); }
+.formField input { height: 36px; }
+.formField textarea { resize: vertical; font-family: var(--font-serif); line-height: 1.7; }
+
+.formActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+.btnCancel {
+  padding: 7px 16px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 13px; color: var(--ink-60); cursor: pointer; font-family: var(--font-sans);
+}
+.btnSubmit {
+  padding: 7px 20px; background: var(--ink); color: var(--paper);
+  border: none; font-size: 13px; font-family: var(--font-sans); cursor: pointer;
+  transition: opacity 0.12s;
+}
+.btnSubmit:hover:not(:disabled) { opacity: 0.85; }
+.btnSubmit:disabled { opacity: 0.5; cursor: default; }

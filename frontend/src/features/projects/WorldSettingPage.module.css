@@ -1,0 +1,36 @@
+/* 世界观设定页 */
+
+.root { flex: 1; overflow-y: auto; background: var(--paper); }
+.loading { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ink-30); font-size: 14px; }
+
+.inner { max-width: 680px; margin: 0 auto; padding: 32px 40px; }
+
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+
+.title { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ink); }
+
+.btnSave {
+  padding: 7px 20px; background: var(--ink); color: var(--paper);
+  border: none; font-size: 13px; font-family: var(--font-sans);
+  cursor: pointer; transition: opacity 0.12s;
+}
+.btnSave:hover:not(:disabled) { opacity: 0.85; }
+.btnSave:disabled { opacity: 0.5; cursor: default; }
+
+.desc { font-size: 13px; color: var(--ink-60); margin-bottom: 28px; line-height: 1.6; }
+
+.field { margin-bottom: 22px; }
+
+.label {
+  display: block; font-size: 13px; font-weight: 500;
+  color: var(--ink-80); margin-bottom: 8px;
+}
+
+.textarea {
+  width: 100%; border: 1px solid var(--ink-20); background: transparent;
+  font-family: var(--font-sans); font-size: 14px; color: var(--ink);
+  line-height: 1.7; padding: 10px 14px; resize: vertical; outline: none;
+  transition: border-color 0.15s;
+}
+.textarea:focus { border-color: var(--accent); }
+.textarea::placeholder { color: var(--ink-30); }

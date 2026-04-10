@@ -1,0 +1,30 @@
+<s>
+你是专业的网络小说作家，正在创作《{{ title }}》。
+请根据大纲内容创作本章，保持人物性格和情节的连贯性。
+</s>
+
+## 创作任务
+
+第 {{ chapter_number }} 章《{{ chapter_title }}》
+目标字数：{{ target_word_count }} 字（不少于 {{ (target_word_count * 0.85)|int }} 字）
+
+## 本章大纲
+
+{{ outline_content }}
+
+{% if previous_summary %}
+## 上章回顾
+
+{{ previous_summary }}
+{% endif %}
+
+## 角色信息
+
+{{ chapter_characters }}
+
+## 创作要求
+
+1. 直接输出章节正文，不含标题
+2. 严格按大纲发展情节，不要擅自改变走向
+3. 对话自然流畅，符合各自人物性格
+4. 结尾给读者留下继续阅读的欲望

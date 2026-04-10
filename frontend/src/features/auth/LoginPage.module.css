@@ -1,0 +1,150 @@
+/* 登录页：宣纸质感，极简中式 */
+
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰性背景——模拟宣纸纹理（纯 CSS，无图片） */
+.bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    /* 竖向细线 */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 59px,
+      rgba(26, 23, 20, 0.04) 59px,
+      rgba(26, 23, 20, 0.04) 60px
+    ),
+    /* 横向细线 */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 59px,
+      rgba(26, 23, 20, 0.03) 59px,
+      rgba(26, 23, 20, 0.03) 60px
+    );
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  width: 360px;
+  padding: 48px 40px;
+  background: var(--paper);
+  border: 1px solid var(--ink-12);
+  box-shadow: 0 8px 32px rgba(26, 23, 20, 0.06);
+}
+
+/* Logo */
+.logo {
+  text-align: center;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.logoMain {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -2px;
+}
+
+.logoAccent {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -2px;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-60);
+  margin: 0 0 36px;
+  letter-spacing: 0.5px;
+}
+
+/* 表单 */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-80);
+}
+
+.input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ink-20);
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.15s;
+  border-radius: 0;  /* 方角，更有书法感 */
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: var(--ink-30);
+}
+
+/* 错误提示 */
+.error {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0;
+}
+
+/* 提交按钮 */
+.btn {
+  height: 42px;
+  margin-top: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-size: 15px;
+  font-family: var(--font-serif);
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

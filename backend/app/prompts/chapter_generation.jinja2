@@ -1,0 +1,46 @@
+<s>
+你是专业的网络小说作家，正在创作《{{ title }}》（{{ genre }}类型）。
+请严格按照大纲和上下文创作本章内容，保持人物性格一致，情节连贯。
+</s>
+
+## 创作任务
+
+第 {{ chapter_number }} 章《{{ chapter_title }}》
+- 目标字数：{{ target_word_count }} 字（不少于 {{ (target_word_count * 0.85)|int }} 字）
+- 叙事视角：{{ narrative_perspective }}
+
+## P0 核心信息
+
+### 本章大纲
+{{ chapter_outline }}
+
+{% if continuation_point %}
+### 衔接锚点（上章最后约500字，确保情节无缝衔接）
+{{ continuation_point }}
+{% endif %}
+
+{% if previous_chapter_summary %}
+### 上章摘要
+{{ previous_chapter_summary }}
+{% endif %}
+
+## P1 角色信息
+{{ chapter_characters }}
+
+{% if foreshadow_reminders %}
+## P2 未回收伏笔（创作时需推进或维持这些伏笔）
+{{ foreshadow_reminders }}
+{% endif %}
+
+{% if relevant_memories %}
+## P2 相关历史记忆（语义相关度 > 0.6，供参考）
+{{ relevant_memories }}
+{% endif %}
+
+## 创作要求
+
+1. 直接输出章节正文，不要包含章节标题、序号等元信息
+2. 对话要符合人物性格，避免雷同
+3. 场景描写要有画面感，情绪渲染要到位
+4. 结尾留下合理的悬念或衔接点，引导读者继续阅读
+5. 字数必须达到要求，宁多勿少

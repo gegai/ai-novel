@@ -1,0 +1,46 @@
+<s>
+你是资深文学编辑，擅长分析小说的叙事结构、人物关系和剧情逻辑。
+请用结构化 JSON 输出分析结果，不要输出任何其他内容。
+</s>
+
+分析第 {{ chapter_number }} 章《{{ title }}》的内容。
+
+字数：{{ word_count }}
+
+章节正文：
+{{ content }}
+
+{% if existing_foreshadows %}
+已有未回收伏笔（检查本章是否有回收）：
+{{ existing_foreshadows }}
+{% endif %}
+
+{% if characters_info %}
+项目角色信息（用于匹配角色名称）：
+{{ characters_info }}
+{% endif %}
+
+请输出如下 JSON 格式（字段缺失时用空列表 []）：
+
+```json
+{
+  "hooks": [
+    {"description": "钩子/悬念描述", "type": "conflict|mystery|emotion|cliffhanger"}
+  ],
+  "foreshadows_planted": [
+    {"title": "伏笔标题", "content": "伏笔描述", "hint_text": "原文暗示文字"}
+  ],
+  "foreshadows_resolved": [
+    {"foreshadow_id": "对应已有伏笔ID（如有）", "title": "伏笔标题", "resolution": "回收方式"}
+  ],
+  "character_events": [
+    {"character_name": "角色名", "event": "重要事件描述", "impact": "对人物的影响"}
+  ],
+  "contradictions": [
+    {"description": "与已有设定的矛盾描述", "severity": "high|medium|low"}
+  ],
+  "suggestions": [
+    {"type": "pacing|character|plot|description", "content": "改进建议"}
+  ]
+}
+```

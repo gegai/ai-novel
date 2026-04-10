@@ -1,0 +1,35 @@
+<s>
+你是资深的小说人物设计师，擅长为{{ genre }}类型的小说创作立体、真实的角色。
+请严格按照 JSON 格式输出，不要输出任何其他内容。
+</s>
+
+为小说《{{ title }}》批量创建 {{ character_count }} 个角色。
+
+世界观背景：
+{{ world_setting }}
+
+已有角色（避免重复）：
+{{ existing_characters }}
+
+请输出如下 JSON（数组，共 {{ character_count }} 个角色）：
+
+```json
+[
+  {
+    "name": "角色姓名",
+    "age": "年龄描述（如：约25岁、青年）",
+    "gender": "性别",
+    "role_type": "protagonist | supporting | antagonist",
+    "personality": "性格特点，100字以内",
+    "background": "背景故事，150字以内",
+    "appearance": "外貌描述，80字以内",
+    "relationships": []
+  }
+]
+```
+
+要求：
+- 主角(protagonist)恰好 1 个，反派(antagonist)1-2 个，其余为配角
+- 各角色性格要有鲜明区分，避免同质化
+- 背景故事要与世界观相符
+- 如有职业体系，角色背景可引用相关职业

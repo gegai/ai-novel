@@ -1,0 +1,153 @@
+/* 角色档案页 */
+
+.root { display: flex; flex: 1; overflow: hidden; }
+
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; color: var(--ink-30); font-size: 14px;
+}
+
+/* ── 左栏 ── */
+.list {
+  width: 220px; flex-shrink: 0;
+  border-right: 1px solid var(--ink-12);
+  background: var(--paper-warm);
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+
+.listHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--ink-12); flex-shrink: 0;
+}
+.listTitle { font-size: 13px; font-weight: 500; color: var(--ink-60); }
+.listActions { display: flex; gap: 6px; }
+
+.iconBtn {
+  width: 24px; height: 24px; border: 1px solid var(--ink-20);
+  background: transparent; color: var(--ink-60); cursor: pointer;
+  font-size: 14px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s;
+}
+.iconBtn:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.iconBtn:disabled { opacity: 0.4; cursor: default; }
+
+.genBanner {
+  padding: 8px 16px; font-size: 12px; color: var(--ink-60);
+  background: var(--gold-bg); border-bottom: 1px solid var(--ink-12);
+}
+
+.groupLabel {
+  font-size: 10px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--ink-30);
+  padding: 10px 16px 4px;
+}
+
+.charItem {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.12s; border-bottom: 1px solid var(--ink-06);
+}
+.charItem:hover { background: var(--ink-06); }
+.charActive { border-left-color: var(--accent); background: var(--accent-bg); }
+
+/* 角色头像 */
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; flex-shrink: 0;
+  font-family: var(--font-serif);
+}
+.protagonist { background: rgba(196,82,58,0.15); color: var(--accent); }
+.antagonist  { background: rgba(26,23,20,0.12);  color: var(--ink); }
+.supporting  { background: var(--gold-bg);        color: var(--gold); }
+
+.charInfo { flex: 1; min-width: 0; }
+.charName { font-size: 13px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.charAge  { font-size: 11px; color: var(--ink-60); margin-top: 1px; }
+
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 32px 16px; color: var(--ink-30); font-size: 13px;
+}
+
+.btnAI {
+  padding: 6px 14px; background: var(--accent); color: white;
+  border: none; font-size: 12px; cursor: pointer; font-family: var(--font-sans);
+}
+
+/* ── 右栏 ── */
+.detail { flex: 1; overflow-y: auto; min-width: 0; }
+
+.noSelection {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; color: var(--ink-30); font-size: 14px;
+}
+
+/* 详情视图 */
+.charDetail { padding: 28px 32px; }
+
+.charDetailHeader {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.avatarLg {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 600; flex-shrink: 0;
+  font-family: var(--font-serif);
+}
+
+.charDetailName { font-family: var(--font-serif); font-size: 20px; font-weight: 600; }
+.charDetailRole { font-size: 13px; color: var(--ink-60); margin-top: 3px; }
+.charDetailActions { margin-left: auto; display: flex; gap: 8px; }
+
+.btnEdit {
+  padding: 5px 12px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 12px; color: var(--ink-60); cursor: pointer; font-family: var(--font-sans);
+  transition: all 0.12s;
+}
+.btnEdit:hover { color: var(--ink); }
+
+.btnDel {
+  padding: 5px 12px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 12px; color: var(--ink-30); cursor: pointer; font-family: var(--font-sans);
+  transition: all 0.12s;
+}
+.btnDel:hover { color: var(--accent); border-color: var(--accent); }
+
+.field { margin-bottom: 20px; }
+.fieldLabel { font-size: 11px; font-weight: 500; color: var(--ink-60); margin-bottom: 6px; letter-spacing: 0.5px; }
+.fieldValue { font-size: 14px; line-height: 1.7; color: var(--ink-80); white-space: pre-wrap; }
+
+/* 表单 */
+.form { padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.formTitle { font-family: var(--font-serif); font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.formField { display: flex; flex-direction: column; gap: 5px; }
+.formField label { font-size: 12px; font-weight: 500; color: var(--ink-60); }
+
+.formField input, .formField select, .formField textarea {
+  border: 1px solid var(--ink-20); background: transparent;
+  font-family: var(--font-sans); font-size: 13px; color: var(--ink);
+  outline: none; padding: 7px 10px; transition: border-color 0.15s;
+}
+.formField input:focus, .formField select:focus, .formField textarea:focus { border-color: var(--accent); }
+.formField input, .formField select { height: 36px; }
+.formField textarea { resize: vertical; }
+
+.formActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+.btnCancel {
+  padding: 7px 16px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 13px; color: var(--ink-60); cursor: pointer; font-family: var(--font-sans);
+}
+.btnSubmit {
+  padding: 7px 20px; background: var(--ink); color: var(--paper);
+  border: none; font-size: 13px; font-family: var(--font-sans); cursor: pointer;
+  transition: opacity 0.12s;
+}
+.btnSubmit:hover { opacity: 0.85; }

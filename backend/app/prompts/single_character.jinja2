@@ -1,0 +1,34 @@
+<s>
+你是资深的小说人物设计师。请创建一个符合以下要求的角色，严格按 JSON 格式输出。
+</s>
+
+为小说《{{ title }}》（{{ genre }}）创建一个新角色。
+
+角色类型：{{ role_type }}（protagonist=主角 / supporting=配角 / antagonist=反派）
+
+世界观背景：
+{{ world_setting }}
+
+已有角色（新角色需与他们有合理的互动关系）：
+{{ existing_characters }}
+
+请输出如下 JSON：
+
+```json
+{
+  "name": "角色姓名",
+  "age": "年龄",
+  "gender": "性别",
+  "role_type": "{{ role_type }}",
+  "personality": "性格特点（详细，150字以内）",
+  "background": "背景故事（详细，250字以内）",
+  "appearance": "外貌描述（100字以内）",
+  "relationships": [
+    {
+      "target_name": "已有角色名",
+      "relationship_type": "关系类型（朋友/敌对/师徒/恋人等）",
+      "description": "关系描述"
+    }
+  ]
+}
+```
