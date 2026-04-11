@@ -90,6 +90,11 @@ novel-ai/
 │   │   │       │                     + POST /characters/relationships
 │   │   │       │                     + GET /characters/project/{id}/relationships
 │   │   │       ├── foreshadows.py  ← CRUD + POST /{id}/resolve（标记已回收）
+│   │   │       ├── careers.py      ← CRUD: GET/POST /careers, GET/PATCH/DELETE /careers/{id}
+│   │   │       ├── mcp.py          ← CRUD: GET/POST /mcp, GET/PATCH/DELETE /mcp/{id}
+│   │   │       ├── inspiration.py  ← POST /inspiration/generate-options（步骤选项生成，带重试）
+│   │   │       │                     POST /inspiration/refine-options（根据反馈重新生成）
+│   │   │       │                     POST /inspiration/quick-generate（智能补全缺失字段）
 │   │   │       ├── prompts.py      ← GET /prompts, GET/PUT /prompts/{key}
 │   │   │       └── settings.py     ← GET/PATCH /settings/ai, POST /settings/ai/test
 │   │   │
@@ -148,7 +153,11 @@ novel-ai/
 │   │       ├── single_character.jinja2
 │   │       ├── plot_analysis.jinja2            ← Function Call 结构化输出
 │   │       ├── career_system.jinja2
-│   │       └── inspiration_title.jinja2
+│   │       ├── inspiration_title.jinja2
+│   │       ├── inspiration_description.jinja2
+│   │       ├── inspiration_theme.jinja2
+│   │       ├── inspiration_genre.jinja2
+│   │       └── inspiration_quick_complete.jinja2
 │   │
 │   └── tests/
 │       ├── conftest.py             ← pytest fixtures：session（内存DB）、client、auth_client
@@ -188,7 +197,7 @@ novel-ai/
         │
         ├── app/
         │   ├── Router.tsx          ← BrowserRouter，/login 公开，/* 受保护 → AppLayout
-        │   ├── AppLayout.tsx       ← 顶部Nav（作品/Prompt/设置）+ 路由出口
+        │   ├── AppLayout.tsx       ← 顶部Nav（作品/灵感/Prompt/设置）+ 路由出口
         │   └── AppLayout.module.css
         │
         └── features/
@@ -205,8 +214,7 @@ novel-ai/
             │   ├── ProjectListPage.tsx      ← 项目卡片网格，点击进入详情
             │   ├── ProjectListPage.module.css
             │   ├── ProjectDetailLayout.tsx  ← 项目内侧边栏 + 嵌套路由
-            │   │   已连接真实页面：chapters/outline/characters/world/foreshadows
-            │   │   PlaceholderPage 占位：careers/analysis
+            │   │   已连接真实页面：chapters/outline/writing-styles/characters/careers/world/foreshadows/analysis
             │   ├── ProjectDetailLayout.module.css
             │   ├── WorldSettingPage.tsx
             │   └── WorldSettingPage.module.css
@@ -226,6 +234,23 @@ novel-ai/
             ├── foreshadows/
             │   ├── ForeshadowsPage.tsx      ← 三栏看板（planted/planned/resolved）
             │   └── ForeshadowsPage.module.css
+            │
+            ├── writing-styles/
+            │   ├── WritingStylesPage.tsx    ← 列表 + 创建/编辑 + 系统预设初始化
+            │   └── WritingStylesPage.module.css
+            │
+            ├── careers/
+            │   ├── CareersPage.tsx          ← 主职/副职分组 + 阶段编辑器
+            │   └── CareersPage.module.css
+            │
+            ├── analysis/
+            │   ├── AnalysisPage.tsx         ← 章节列表 + 触发分析 + 结果展示
+            │   └── AnalysisPage.module.css
+            │
+            ├── inspiration/
+            │   ├── InspirationPage.tsx      ← 对话式向导（idea→title→desc→theme→genre→perspective→mode→confirm）
+            │   │                              localStorage缓存(24h)、多步AI生成、反馈重新生成、创建项目
+            │   └── InspirationPage.module.css
             │
             ├── prompts/
             │   ├── PromptEditor.tsx         ← 模板列表 + 编辑器 + 语法高亮 + 变量插入
@@ -314,7 +339,8 @@ for await (const event of apiStream<SseEvent>('/chapters/xxx/generate')) {
 - RAG 记忆服务（ChromaDB + embedding）
 - LangChain 服务（LCEL + Function Call + Tool Calling + 流式）
 - 4 个细粒度 Tool：GenerateOutlineTool、AnalyzeChapterTool、SearchMemoryTool、GetCharactersTool
-- 10 个 Jinja2 Prompt 模板
+- 15 个 Jinja2 Prompt 模板（含灵感模式 5 个）
+- 灵感模式 API（generate-options / refine-options / quick-generate）
 - Prompt 前端可读写 API
 - 单元测试 + 集成测试基础结构
 
@@ -327,31 +353,22 @@ for await (const event of apiStream<SseEvent>('/chapters/xxx/generate')) {
 - 大纲页（列表 + AI生成 + 展开为章节）
 - 伏笔管理（三栏看板）
 - 世界观设定页
+- 写作风格管理（列表 + 创建/编辑 + 系统预设初始化）
+- 职业体系管理（主职/副职分组 + 阶段编辑器）
+- 章节分析展示（触发分析 + hooks/伏笔/角色事件/矛盾/建议）
+- 灵感创作向导（对话式步骤引导 + AI生成选项 + 反馈优化 + 缓存恢复）
 - Prompt 编辑器（语法高亮 + 变量插入 + 读写文件）
 - 系统设置（AI配置 + 连接测试）
 - 全局 CSS Token 系统（含暗色模式）
 - SSE 客户端（apiStream AsyncGenerator）
-
-### ⚠️ 待完善（PlaceholderPage 占位的功能）
-
-| 功能 | 文件位置 | 说明 |
-|---|---|---|
-| 职业体系页面 | `frontend/src/features/careers/` | 后端 API 已有（`/careers` 路由在 `characters.py` 里，需单独路由文件） |
-| 章节分析结果展示 | `frontend/src/features/analysis/` | 后端 `GET /chapters/{id}/analysis` 已有 |
-| 写作风格管理 | `frontend/src/features/styles/` | 后端 `WritingStyle` 模型和 `WritingStyleRepository` 已有，需路由 |
-| MCP 插件管理 | `frontend/src/features/mcp/` | 后端 `MCPPlugin` 模型已有，需路由 |
-| 向导式创作流程 | `frontend/src/features/wizard/` | 后端逻辑在各 API 中已有，需前端分步骤UI |
 
 ### ❌ 尚未实现
 
 | 功能 | 优先级 | 说明 |
 |---|---|---|
 | Alembic 数据库迁移 | 高 | 当前用 `create_all`，生产环境需要迁移支持 |
-| 写作风格后端路由 | 高 | `WritingStyle` 模型已有，缺 `app/api/v1/writing_styles.py` |
-| 职业体系后端路由 | 中 | `Career` 模型已有，缺 `app/api/v1/careers.py` |
-| MCP 插件后端路由 | 中 | `MCPPlugin` 模型已有，缺 `app/api/v1/mcp.py` |
 | 章节导出（TXT/EPUB） | 低 | 新功能 |
-| 向导创作 SSE 流程 | 低 | 5步骤引导（世界观→角色→大纲→章节规划→生成） |
+| 向导创作 SSE 流程 | 低 | 灵感模式确认后，可选择自动触发世界观→角色→大纲的分步骤 SSE 生成流程 |
 
 ---
 
@@ -566,6 +583,21 @@ PATCH  /api/v1/foreshadows/{id}            body: ForeshadowUpdate → Foreshadow
 POST   /api/v1/foreshadows/{id}/resolve    body: {resolution_text} → Foreshadow
 DELETE /api/v1/foreshadows/{id}            204
 
+GET    /api/v1/careers/project/{id}        → Career[]
+POST   /api/v1/careers                     body: CareerCreate → Career
+GET    /api/v1/careers/{id}                → Career
+PATCH  /api/v1/careers/{id}                body: CareerUpdate → Career
+DELETE /api/v1/careers/{id}                204
+
+GET    /api/v1/mcp                         → MCPPlugin[]
+POST   /api/v1/mcp                         body: MCPPluginCreate → MCPPlugin
+GET    /api/v1/mcp/{id}                    → MCPPlugin
+PATCH  /api/v1/mcp/{id}                    body: MCPPluginUpdate → MCPPlugin
+DELETE /api/v1/mcp/{id}                    204
+
+GET    /api/v1/chapters/{id}/analysis      → PlotAnalysis（404 若未分析）
+POST   /api/v1/chapters/{id}/analyze       → PlotAnalysis
+
 GET    /api/v1/prompts                      → TemplateInfo[]
 GET    /api/v1/prompts/{key}                → TemplateInfo
 PUT    /api/v1/prompts/{key}                body: {content} → TemplateInfo
@@ -597,5 +629,5 @@ GET    /api/docs                            Swagger UI
 
 ---
 
-*文档生成时间：项目第一阶段完成后*  
-*后端：92个文件 | 前端：30+个文件 | 测试：5个测试文件*
+*文档更新时间：第二阶段完成（2026-04-11）*  
+*后端：95个文件 | 前端：35+个文件 | 测试：5个测试文件*

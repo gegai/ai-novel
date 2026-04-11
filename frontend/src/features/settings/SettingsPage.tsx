@@ -10,6 +10,7 @@ interface AISettings {
   ai_provider: string
   ai_model: string
   ai_base_url: string
+  ai_api_key_set: boolean
   temperature: number
   max_tokens: number
   system_prompt: string | null
@@ -123,13 +124,18 @@ export function SettingsPage() {
 
             {/* API Key */}
             <div className={styles.field} style={{ gridColumn: '1 / -1' }}>
-              <label className={styles.label}>API Key</label>
+              <label className={styles.label}>
+                API Key
+                {settings.ai_api_key_set && !draft.ai_api_key && (
+                  <span className={styles.hint}> （已设置，留空表示不修改）</span>
+                )}
+              </label>
               <input
                 type="password"
                 className={styles.input}
                 value={draft.ai_api_key ?? ''}
                 onChange={(e) => setDraft((d) => ({ ...d, ai_api_key: e.target.value }))}
-                placeholder="sk-... （留空表示不修改）"
+                placeholder={settings.ai_api_key_set ? '••••••••（已设置，如需修改请重新输入）' : 'sk-...'}
                 autoComplete="off"
               />
             </div>

@@ -115,6 +115,12 @@ class LangChainService:
         self.model = model
         self.system_prompt = system_prompt
 
+        # 保存原始配置，供 generate() 直接调用 SDK 使用
+        self._api_key = api_key
+        self._base_url = base_url
+        self._temperature = temperature
+        self._max_tokens = max_tokens
+
         # 构建两种 LLM：一个流式，一个非流式
         self._llm = build_llm(provider, model, api_key, base_url, temperature, max_tokens)
         self._llm_stream = build_llm(
@@ -133,12 +139,45 @@ class LangChainService:
         """
         非流式文本生成。
 
-        使用 LCEL：messages | llm | StrOutputParser
+        直接调用 provider SDK，绕过 LangChain 的响应解析层，
+        兼容自定义 base_url 的第三方 OpenAI 兼容接口。
         """
-        messages = self._build_messages(prompt)
-        # LCEL 管道：直接传入 messages 列表
-        chain = self._llm | StrOutputParser()
-        return await chain.ainvoke(messages)
+        if self.provider == "openai":
+            from openai import AsyncOpenAI
+            msgs: list[dict[str, str]] = []
+            if self.system_prompt:
+                msgs.append({"role": "system", "content": self.system_prompt})
+            msgs.append({"role": "user", "content": prompt})
+            client = AsyncOpenAI(
+                api_key=self._api_key or settings.openai_api_key,
+                base_url=self._base_url or settings.openai_base_url or None,
+                timeout=300
+            )
+            resp = await client.chat.completions.create(
+                model=self.model,
+                messages=msgs,
+                temperature=self._temperature,
+                max_tokens=self._max_tokens,
+            )
+            return resp.choices[0].message.content or ""
+
+        elif self.provider == "anthropic":
+            from anthropic import AsyncAnthropic
+            client = AsyncAnthropic(
+                api_key=self._api_key or settings.anthropic_api_key,
+            )
+            resp = await client.messages.create(
+                model=self.model,
+                max_tokens=self._max_tokens,
+                temperature=self._temperature,
+                system=self.system_prompt or "",
+                messages=[{"role": "user", "content": prompt}],
+            )
+            content = resp.content[0]
+            return content.text if hasattr(content, "text") else ""
+
+        else:
+            raise ValueError(f"不支持的 AI 提供商: {self.provider}")
 
     async def stream(self, prompt: str) -> AsyncGenerator[str, None]:
         """

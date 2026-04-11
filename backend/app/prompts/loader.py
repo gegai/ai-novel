@@ -140,6 +140,40 @@ TEMPLATE_META: dict[str, dict] = {
             TemplateVar("initial_idea", "初始想法"),
         ],
     },
+    "inspiration_description": {
+        "name": "灵感 - 简介生成",
+        "category": "灵感",
+        "variables": [
+            TemplateVar("initial_idea", "初始想法"),
+            TemplateVar("title", "已确定的书名"),
+        ],
+    },
+    "inspiration_theme": {
+        "name": "灵感 - 主题生成",
+        "category": "灵感",
+        "variables": [
+            TemplateVar("initial_idea", "初始想法"),
+            TemplateVar("title", "书名"),
+            TemplateVar("description", "简介"),
+        ],
+    },
+    "inspiration_genre": {
+        "name": "灵感 - 类型生成",
+        "category": "灵感",
+        "variables": [
+            TemplateVar("initial_idea", "初始想法"),
+            TemplateVar("title", "书名"),
+            TemplateVar("description", "简介"),
+            TemplateVar("theme", "主题"),
+        ],
+    },
+    "inspiration_quick_complete": {
+        "name": "灵感 - 智能补全",
+        "category": "灵感",
+        "variables": [
+            TemplateVar("existing", "用户已提供的信息（格式化文本）"),
+        ],
+    },
     "chapter_regeneration": {
         "name": "章节重写（系统提示词）",
         "category": "章节创作",

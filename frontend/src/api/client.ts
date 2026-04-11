@@ -123,7 +123,7 @@ export async function* apiStream<T = SseEvent>(
       const line = part.trim()
       if (!line || line.startsWith(':')) continue // 心跳行
       const dataMatch = line.match(/^data:\s*(.+)$/m)
-      if (dataMatch) {
+      if (dataMatch?.[1]) {
         try {
           yield JSON.parse(dataMatch[1]) as T
         } catch {

@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 
 from app.api.deps import (
     AdminRepoDep,
+    AnalysisRepoDep,
     BatchRepoDep,
     ChapterRepoDep,
     CurrentUser,
@@ -189,6 +190,33 @@ async def generate_chapter(
             "X-Accel-Buffering": "no",  # 禁用 Nginx 缓冲
         },
     )
+
+
+@router.get("/{chapter_id}/analysis", summary="获取章节已保存的分析结果")
+async def get_chapter_analysis(
+    chapter_id: str,
+    _: CurrentUser,
+    analysis_repo: AnalysisRepoDep,
+) -> dict:
+    """
+    返回该章节最近一次保存的分析结果（PlotAnalysis 记录）。
+    若尚未分析过，返回 404。
+    """
+    analysis = await analysis_repo.get_by_chapter(chapter_id)
+    if not analysis:
+        raise HTTPException(status_code=404, detail="该章节尚未进行分析")
+    return {
+        "id": analysis.id,
+        "chapter_id": analysis.chapter_id,
+        "project_id": analysis.project_id,
+        "hooks": json.loads(analysis.hooks or "[]"),
+        "foreshadows_planted": json.loads(analysis.foreshadows_planted or "[]"),
+        "foreshadows_resolved": json.loads(analysis.foreshadows_resolved or "[]"),
+        "character_events": json.loads(analysis.character_events or "[]"),
+        "contradictions": json.loads(analysis.contradictions or "[]"),
+        "suggestions": json.loads(analysis.suggestions or "[]"),
+        "created_at": analysis.created_at.isoformat(),
+    }
 
 
 @router.post("/{chapter_id}/analyze", summary="手动触发章节分析")

@@ -10,6 +10,7 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from app.models import (
     AdminConfig,
     BatchGenerationTask,
+    Career,
     Chapter,
     ChapterCreate,
     ChapterUpdate,
@@ -221,6 +222,21 @@ class PlotAnalysisRepository(BaseRepository[PlotAnalysis, PlotAnalysis, PlotAnal
         stmt = select(PlotAnalysis).where(PlotAnalysis.chapter_id == chapter_id)
         result = await self.session.exec(stmt)
         return result.first()
+
+
+# ── 职业体系 ──────────────────────────────────────────────────
+
+class CareerRepository(BaseRepository[Career, Career, Career]):
+    model = Career
+
+    async def list_by_project(self, project_id: str) -> list[Career]:
+        stmt = (
+            select(Career)
+            .where(Career.project_id == project_id)
+            .order_by(Career.created_at)  # type: ignore[attr-defined]
+        )
+        result = await self.session.exec(stmt)
+        return list(result.all())
 
 
 # ── 写作风格 ──────────────────────────────────────────────────

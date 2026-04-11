@@ -58,9 +58,12 @@ app.add_middleware(
 # ── 路由注册 ──────────────────────────────────────────────────
 from app.api.v1 import (
     auth,
+    careers,
     characters,
     chapters,
     foreshadows,
+    inspiration,
+    mcp,
     outlines,
     projects,
     prompts,
@@ -75,10 +78,13 @@ app.include_router(projects.router,       prefix=PREFIX)
 app.include_router(outlines.router,       prefix=PREFIX)
 app.include_router(chapters.router,       prefix=PREFIX)
 app.include_router(characters.router,     prefix=PREFIX)
+app.include_router(careers.router,        prefix=PREFIX)
 app.include_router(foreshadows.router,    prefix=PREFIX)
 app.include_router(prompts.router,        prefix=PREFIX)
 app.include_router(settings_router.router, prefix=PREFIX)
 app.include_router(writing_styles.router,  prefix=PREFIX)
+app.include_router(mcp.router,            prefix=PREFIX)
+app.include_router(inspiration.router,    prefix=PREFIX)
 
 
 # ── 健康检查 ──────────────────────────────────────────────────

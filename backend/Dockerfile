@@ -22,7 +22,7 @@ COPY pyproject.toml .
 RUN pip config set global.index-url https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 
 RUN pip install --no-cache-dir --prefix=/install .
-
+RUN pip install bcrypt==4.0.1 --prefix=/install
 # ── 第二阶段：运行镜像 ────────────────────────────────────────
 FROM python:3.11-slim
 

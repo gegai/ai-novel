@@ -17,6 +17,7 @@ class AISettingsRead(BaseModel):
     ai_provider: str
     ai_model: str
     ai_base_url: str
+    ai_api_key_set: bool   # 是否已设置 API Key（不返回明文）
     temperature: float
     max_tokens: int
     system_prompt: str | None
@@ -44,6 +45,7 @@ async def get_ai_settings(
         ai_provider=config.ai_provider,
         ai_model=config.ai_model,
         ai_base_url=config.ai_base_url,
+        ai_api_key_set=bool(config.ai_api_key),
         temperature=config.temperature,
         max_tokens=config.max_tokens,
         system_prompt=config.system_prompt,
@@ -84,6 +86,7 @@ async def update_ai_settings(
         ai_provider=config.ai_provider,
         ai_model=config.ai_model,
         ai_base_url=config.ai_base_url,
+        ai_api_key_set=bool(config.ai_api_key),
         temperature=config.temperature,
         max_tokens=config.max_tokens,
         system_prompt=config.system_prompt,

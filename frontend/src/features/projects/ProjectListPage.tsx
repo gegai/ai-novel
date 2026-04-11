@@ -73,9 +73,17 @@ export function ProjectListPage() {
           <h1 className={styles.title}>我的作品</h1>
           <p className={styles.sub}>{projects.length} 部作品</p>
         </div>
-        <button className={styles.btnCreate} onClick={() => setShowForm(true)}>
-          + 新建作品
-        </button>
+        <div className={styles.headerActions}>
+          <button
+            className={styles.btnInspiration}
+            onClick={() => navigate('/inspiration')}
+          >
+            ✦ 灵感模式
+          </button>
+          <button className={styles.btnCreate} onClick={() => setShowForm(true)}>
+            + 新建作品
+          </button>
+        </div>
       </div>
 
       {/* ── 新建表单（内嵌展开式）── */}

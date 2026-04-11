@@ -1,0 +1,151 @@
+/* 章节分析页 */
+
+.root { display: flex; flex: 1; overflow: hidden; }
+
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; color: var(--ink-30); font-size: 14px;
+}
+
+/* ── 左栏 ── */
+.list {
+  width: 200px; flex-shrink: 0;
+  border-right: 1px solid var(--ink-12);
+  background: var(--paper-warm);
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+
+.listHeader {
+  padding: 14px 16px; border-bottom: 1px solid var(--ink-12); flex-shrink: 0;
+  font-size: 13px; font-weight: 500; color: var(--ink-60);
+}
+
+.empty {
+  padding: 24px 16px; font-size: 13px; color: var(--ink-30); text-align: center;
+}
+
+.chapterItem {
+  padding: 10px 14px; cursor: pointer;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--ink-06);
+  transition: all 0.12s;
+}
+.chapterItem:hover { background: var(--ink-06); }
+.chapterActive { border-left-color: var(--accent); background: var(--accent-bg); }
+
+.chapterNum { font-size: 10px; color: var(--ink-30); font-weight: 500; letter-spacing: 0.5px; }
+.chapterTitle {
+  font-size: 13px; font-weight: 500; color: var(--ink);
+  margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chapterMeta { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.chapterWords { font-size: 11px; color: var(--ink-30); }
+
+.statusDot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+.status_draft     { background: var(--ink-30); }
+.status_generated { background: var(--gold); }
+.status_published { background: var(--success); }
+
+/* ── 右栏 ── */
+.panel { flex: 1; overflow-y: auto; min-width: 0; }
+
+.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; color: var(--ink-30); font-size: 14px;
+  font-family: var(--font-serif);
+}
+
+/* 尚未分析 */
+.noAnalysis {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 100%; gap: 12px; padding: 40px;
+  text-align: center;
+}
+.noAnalysisIcon { font-size: 40px; opacity: 0.2; }
+.noAnalysisTitle { font-family: var(--font-serif); font-size: 18px; color: var(--ink-60); }
+.noAnalysisDesc { font-size: 13px; color: var(--ink-30); max-width: 340px; line-height: 1.7; }
+
+.btnAnalyze {
+  margin-top: 8px; padding: 9px 24px; background: var(--accent); color: white;
+  border: none; font-size: 14px; cursor: pointer; font-family: var(--font-sans);
+  transition: opacity 0.12s;
+}
+.btnAnalyze:hover:not(:disabled) { opacity: 0.85; }
+.btnAnalyze:disabled { opacity: 0.6; cursor: default; }
+
+/* 分析详情 */
+.analysisDetail { padding: 24px 32px; }
+
+.analysisHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 24px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.analysisTitle {
+  font-family: var(--font-serif); font-size: 20px; font-weight: 600;
+  color: var(--ink); margin: 0 0 4px;
+}
+
+.analysisMeta { font-size: 12px; color: var(--ink-30); }
+
+.btnReAnalyze {
+  padding: 5px 12px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 12px; color: var(--ink-60); cursor: pointer; flex-shrink: 0;
+  margin-left: 16px; transition: all 0.12s;
+}
+.btnReAnalyze:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.btnReAnalyze:disabled { opacity: 0.5; cursor: default; }
+
+/* 每个分析分区 */
+.section { margin-bottom: 24px; }
+
+.sectionTitle {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 500; color: var(--ink-60);
+  margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--ink-06);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.sectionIcon { font-size: 14px; }
+.sectionBody { display: flex; flex-direction: column; gap: 8px; }
+
+/* 字符串列表（hooks / contradictions / suggestions） */
+.stringList {
+  margin: 0; padding: 0 0 0 18px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.stringList li { font-size: 14px; line-height: 1.7; color: var(--ink-80); }
+
+.contradictionList li { color: var(--accent); }
+
+/* 伏笔卡片 */
+.foreshadowCard {
+  padding: 10px 14px; background: var(--paper-warm);
+  border: 1px solid var(--ink-12); border-left: 3px solid var(--gold);
+}
+.foreshadowTitle { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.foreshadowContent { font-size: 13px; color: var(--ink-80); line-height: 1.7; }
+.foreshadowHint {
+  font-size: 11px; color: var(--ink-30); margin-top: 6px;
+  padding-top: 6px; border-top: 1px dashed var(--ink-12);
+}
+
+/* 角色事件 */
+.eventCard {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 8px 12px; background: var(--paper-warm);
+  border: 1px solid var(--ink-12);
+}
+.eventChar {
+  font-size: 12px; font-weight: 500; color: var(--accent);
+  white-space: nowrap; padding: 2px 6px; background: var(--accent-bg);
+  border-radius: 2px; flex-shrink: 0;
+}
+.eventDesc { font-size: 13px; color: var(--ink-80); line-height: 1.6; flex: 1; }
+.eventImpact {
+  font-size: 11px; color: var(--ink-30); padding-top: 2px;
+  white-space: nowrap; flex-shrink: 0;
+}

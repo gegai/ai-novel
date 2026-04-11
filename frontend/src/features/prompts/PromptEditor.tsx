@@ -55,8 +55,9 @@ export function PromptEditor() {
   useEffect(() => {
     apiFetch<Template[]>('/prompts').then((data) => {
       setTemplates(data)
-      if (data.length > 0 && !selected) {
-        handleSelect(data[0])
+      const first = data[0]
+      if (first && !selected) {
+        handleSelect(first)
       }
     })
   }, [])
@@ -89,8 +90,9 @@ export function PromptEditor() {
 
   // 按分类分组模板
   const grouped = templates.reduce<Record<string, Template[]>>((acc, t) => {
-    if (!acc[t.category]) acc[t.category] = []
-    acc[t.category].push(t)
+    const arr = acc[t.category] ?? []
+    arr.push(t)
+    acc[t.category] = arr
     return acc
   }, {})
 

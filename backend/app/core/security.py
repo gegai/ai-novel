@@ -20,9 +20,21 @@ ALGORITHM = "HS256"
 
 # ── 密码 ─────────────────────────────────────────────────────
 
+# bcrypt 最多处理 72 字节，超出部分会被截断或报错
+_BCRYPT_MAX_BYTES = 72
+
+
+def _truncate(plain: str) -> str:
+    """将密码截断到 bcrypt 支持的最大长度（72 字节）。"""
+    encoded = plain.encode("utf-8")
+    if len(encoded) > _BCRYPT_MAX_BYTES:
+        encoded = encoded[:_BCRYPT_MAX_BYTES]
+    return encoded.decode("utf-8", errors="ignore")
+
 
 def hash_password(plain: str) -> str:
     """将明文密码哈希化，用于存储到数据库。"""
+    print(plain)
     return _pwd_context.hash(plain)
 
 

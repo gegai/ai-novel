@@ -21,6 +21,8 @@ import { ForeshadowsPage } from '@/features/foreshadows/ForeshadowsPage'
 import { OutlinePage } from '@/features/outline/OutlinePage'
 import { WorldSettingPage } from './WorldSettingPage'
 import { WritingStylesPage } from '@/features/writing-styles/WritingStylesPage'
+import { CareersPage } from '@/features/careers/CareersPage'
+import { AnalysisPage } from '@/features/analysis/AnalysisPage'
 import styles from './ProjectDetailLayout.module.css'
 
 interface Project {
@@ -142,10 +144,10 @@ export function ProjectDetailLayout() {
           <Route path="outline" element={<OutlinePage />} />
           <Route path="writing-styles" element={<WritingStylesPage />} />
           <Route path="characters" element={<CharactersPage />} />
-          <Route path="careers" element={<PlaceholderPage name="职业体系" />} />
+          <Route path="careers" element={<CareersPage />} />
           <Route path="world" element={<WorldSettingPage />} />
           <Route path="foreshadows" element={<ForeshadowsPage />} />
-          <Route path="analysis" element={<PlaceholderPage name="章节分析" />} />
+          <Route path="analysis" element={<AnalysisPage />} />
         </Routes>
       </div>
     </div>

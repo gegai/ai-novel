@@ -1,0 +1,225 @@
+/* 职业体系页 */
+
+.root { display: flex; flex: 1; overflow: hidden; }
+
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; color: var(--ink-30); font-size: 14px;
+}
+
+/* ── 左栏 ── */
+.list {
+  width: 220px; flex-shrink: 0;
+  border-right: 1px solid var(--ink-12);
+  background: var(--paper-warm);
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+
+.listHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--ink-12); flex-shrink: 0;
+}
+.listTitle { font-size: 13px; font-weight: 500; color: var(--ink-60); }
+
+.iconBtn {
+  width: 24px; height: 24px; border: 1px solid var(--ink-20);
+  background: transparent; color: var(--ink-60); cursor: pointer;
+  font-size: 14px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s;
+}
+.iconBtn:hover { color: var(--accent); border-color: var(--accent); }
+
+.groupLabel {
+  font-size: 10px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--ink-30);
+  padding: 10px 16px 4px;
+}
+
+.careerItem {
+  padding: 10px 16px; cursor: pointer;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--ink-06);
+  transition: all 0.12s;
+}
+.careerItem:hover { background: var(--ink-06); }
+.careerActive { border-left-color: var(--accent); background: var(--accent-bg); }
+
+.careerItemName { font-size: 13px; font-weight: 500; color: var(--ink); }
+.careerItemMeta {
+  display: flex; align-items: center; gap: 6px; margin-top: 3px;
+}
+.tag {
+  font-size: 10px; padding: 1px 5px; background: var(--ink-06);
+  color: var(--ink-60); border-radius: 2px;
+}
+.stageCount { font-size: 11px; color: var(--ink-30); }
+
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; padding: 32px 16px; color: var(--ink-30); font-size: 13px; text-align: center;
+}
+.emptyHint { font-size: 11px; color: var(--ink-30); }
+
+/* ── 右栏 ── */
+.detail { flex: 1; overflow-y: auto; min-width: 0; }
+
+.noSelection {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; color: var(--ink-30); font-size: 14px;
+  font-family: var(--font-serif);
+}
+
+/* 详情 */
+.careerDetail { padding: 28px 32px; max-width: 760px; }
+
+.detailHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 24px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.detailName {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+  color: var(--ink); margin: 0 0 8px;
+}
+
+.detailMeta { display: flex; gap: 8px; align-items: center; }
+
+.typeBadge {
+  display: inline-block; font-size: 11px; padding: 2px 8px;
+  border-radius: 2px; font-weight: 500;
+}
+.badgeMain { background: var(--accent-bg); color: var(--accent); }
+.badgeSub  { background: var(--ink-12);    color: var(--ink-60); }
+
+.categoryBadge {
+  font-size: 11px; padding: 2px 8px; background: var(--gold-bg);
+  color: var(--gold); border-radius: 2px;
+}
+
+.detailActions { display: flex; gap: 8px; flex-shrink: 0; margin-left: 16px; }
+
+.btnEdit {
+  padding: 5px 12px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 12px; color: var(--ink-60); cursor: pointer; transition: all 0.12s;
+}
+.btnEdit:hover { color: var(--ink); }
+
+.btnDel {
+  padding: 5px 12px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 12px; color: var(--ink-30); cursor: pointer; transition: all 0.12s;
+}
+.btnDel:hover { color: var(--accent); border-color: var(--accent); }
+
+.field { margin-bottom: 22px; }
+.fieldLabel {
+  font-size: 11px; font-weight: 500; color: var(--ink-60);
+  margin-bottom: 8px; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.fieldValue { font-size: 14px; line-height: 1.75; color: var(--ink-80); white-space: pre-wrap; }
+
+/* 阶段列表 */
+.stageList { display: flex; flex-direction: column; gap: 8px; }
+.stageItem {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 14px; background: var(--paper-warm);
+  border: 1px solid var(--ink-12);
+}
+.stageLevelBadge {
+  font-size: 11px; font-weight: 500; color: var(--accent);
+  white-space: nowrap; padding-top: 1px;
+}
+.stageContent { flex: 1; }
+.stageName { font-size: 14px; font-weight: 500; color: var(--ink); }
+.stageDesc { font-size: 12px; color: var(--ink-60); margin-top: 2px; line-height: 1.6; }
+
+/* ── 表单 ── */
+.form { padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 680px; }
+.formTitle {
+  font-family: var(--font-serif); font-size: 18px; font-weight: 500;
+  color: var(--ink); margin-bottom: 4px;
+}
+
+.formRow { display: flex; gap: 16px; }
+.formRow .formField { flex: 1; }
+
+.formField { display: flex; flex-direction: column; gap: 6px; }
+.formField label { font-size: 12px; font-weight: 500; color: var(--ink-60); }
+
+.formField input,
+.formField textarea,
+.formField select {
+  border: 1px solid var(--ink-20); background: transparent;
+  font-family: var(--font-sans); font-size: 13px; color: var(--ink);
+  outline: none; padding: 7px 10px; transition: border-color 0.15s;
+}
+.formField input:focus,
+.formField textarea:focus,
+.formField select:focus { border-color: var(--accent); }
+.formField input { height: 36px; }
+.formField select { height: 36px; cursor: pointer; }
+.formField textarea { resize: vertical; font-family: var(--font-serif); line-height: 1.7; }
+
+/* 阶段编辑器 */
+.stagesEditor {
+  border: 1px solid var(--ink-12); padding: 14px 16px;
+  background: var(--paper-warm);
+}
+
+.stagesHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.stagesHeader label { font-size: 12px; font-weight: 500; color: var(--ink-60); }
+
+.addStageBtn {
+  font-size: 12px; padding: 3px 10px; border: 1px solid var(--ink-20);
+  background: transparent; color: var(--ink-60); cursor: pointer; transition: all 0.12s;
+}
+.addStageBtn:hover { color: var(--accent); border-color: var(--accent); }
+
+.noStages { font-size: 12px; color: var(--ink-30); text-align: center; padding: 8px 0; }
+
+.stageEditList { display: flex; flex-direction: column; gap: 8px; }
+.stageEditItem { display: flex; align-items: center; gap: 8px; }
+
+.stageEditLevel {}
+.levelInput {
+  width: 52px; height: 32px; text-align: center;
+  border: 1px solid var(--ink-20); background: var(--paper);
+  font-size: 12px; color: var(--ink-60); outline: none; padding: 0;
+}
+
+.stageEditFields { flex: 1; display: flex; gap: 6px; }
+.stageNameInput {
+  width: 130px; height: 32px;
+  border: 1px solid var(--ink-20); background: transparent;
+  font-size: 13px; color: var(--ink); outline: none; padding: 0 8px;
+}
+.stageDescInput {
+  flex: 1; height: 32px;
+  border: 1px solid var(--ink-20); background: transparent;
+  font-size: 13px; color: var(--ink); outline: none; padding: 0 8px;
+}
+.stageNameInput:focus, .stageDescInput:focus { border-color: var(--accent); }
+
+.removeStageBtn {
+  width: 24px; height: 24px; border: none; background: transparent;
+  color: var(--ink-30); cursor: pointer; font-size: 16px; line-height: 1;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: color 0.12s;
+}
+.removeStageBtn:hover { color: var(--accent); }
+
+.formActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+.btnCancel {
+  padding: 7px 16px; border: 1px solid var(--ink-20); background: transparent;
+  font-size: 13px; color: var(--ink-60); cursor: pointer;
+}
+.btnSubmit {
+  padding: 7px 20px; background: var(--ink); color: var(--paper);
+  border: none; font-size: 13px; cursor: pointer; transition: opacity 0.12s;
+}
+.btnSubmit:hover:not(:disabled) { opacity: 0.85; }
+.btnSubmit:disabled { opacity: 0.5; cursor: default; }

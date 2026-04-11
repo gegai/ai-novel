@@ -1,33 +1,33 @@
 services:
   # ── 后端 FastAPI ─────────────────────────────────────────────
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    image: novel-backend:latest
-    container_name: novel-ai-backend
-    ports:
-      - "${BACKEND_PORT:-8000}:8000"
-    volumes:
-      # 持久化 SQLite 数据库和 ChromaDB 向量库
-      - ./data:/app/data
-      # 挂载 Prompt 模板目录（前端修改后立即生效，无需重启）
-      - ./backend/app/prompts:/app/app/prompts
-      # 日志
-      - ./logs:/app/logs
-      # 环境变量（只读挂载）
-      - ./.env:/app/.env:ro
-    environment:
-      - DATABASE_URL=sqlite+aiosqlite:////app/data/novel_ai.db
-      - CHROMA_PERSIST_DIR=/app/data/chroma
-      - PROMPTS_DIR=/app/app/prompts
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 15s
+  # backend:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+  #   image: novel-backend:latest
+  #   container_name: novel-ai-backend
+  #   ports:
+  #     - "${BACKEND_PORT:-8000}:8000"
+  #   volumes:
+  #     # 持久化 SQLite 数据库和 ChromaDB 向量库
+  #     - ./data:/app/data
+  #     # 挂载 Prompt 模板目录（前端修改后立即生效，无需重启）
+  #     - ./backend/app/prompts:/app/app/prompts
+  #     # 日志
+  #     - ./logs:/app/logs
+  #     # 环境变量（只读挂载）
+  #     - ./.env:/app/.env:ro
+  #   environment:
+  #     - DATABASE_URL=sqlite+aiosqlite:////app/data/novel_ai.db
+  #     - CHROMA_PERSIST_DIR=/app/data/chroma
+  #     - PROMPTS_DIR=/app/app/prompts
+  #   restart: unless-stopped
+  #   healthcheck:
+  #     test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 15s
 
   # ── 前端 Nginx ───────────────────────────────────────────────
   frontend:
@@ -38,7 +38,7 @@ services:
     container_name: novel-ai-frontend
     ports:
       - "${FRONTEND_PORT:-8099}:80"
-    depends_on:
-      backend:
-        condition: service_healthy
+    # depends_on:
+    #   backend:
+    #     condition: service_healthy
     restart: unless-stopped

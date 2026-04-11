@@ -18,6 +18,9 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
 
+    /* Vite 内置类型（import.meta.env、CSS Modules 等） */
+    "types": ["vite/client"],
+
     /* 构建 */
     "skipLibCheck": true,
     "esModuleInterop": true,

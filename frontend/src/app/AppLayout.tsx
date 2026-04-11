@@ -32,6 +32,9 @@ const ProjectDetailLayout = lazy(() =>
 const SettingsPage = lazy(() =>
   import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 )
+const InspirationPage = lazy(() =>
+  import('@/features/inspiration/InspirationPage').then((m) => ({ default: m.InspirationPage })),
+)
 
 export function AppLayout() {
   const [darkMode, setDarkMode] = useState(false)
@@ -65,6 +68,12 @@ export function AppLayout() {
             作品
           </NavLink>
           <NavLink
+            to="/inspiration"
+            className={({ isActive }) => `${styles.navLink} ${isActive ? styles.navActive : ''}`}
+          >
+            灵感
+          </NavLink>
+          <NavLink
             to="/prompts"
             className={({ isActive }) => `${styles.navLink} ${isActive ? styles.navActive : ''}`}
           >
@@ -93,6 +102,7 @@ export function AppLayout() {
           <Routes>
             <Route index element={<ProjectListPage />} />
             <Route path="projects/:projectId/*" element={<ProjectDetailLayout />} />
+            <Route path="inspiration" element={<InspirationPage />} />
             <Route path="prompts" element={<PromptEditor />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

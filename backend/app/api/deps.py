@@ -15,6 +15,7 @@ from app.core.security import decode_access_token
 from app.repositories import (
     AdminConfigRepository,
     BatchTaskRepository,
+    CareerRepository,
     ChapterRepository,
     CharacterRepository,
     ForeshadowRepository,
@@ -88,6 +89,10 @@ def _analysis_repo(session: SessionDep) -> PlotAnalysisRepository:
     return PlotAnalysisRepository(session)
 
 
+def _career_repo(session: SessionDep) -> CareerRepository:
+    return CareerRepository(session)
+
+
 def _style_repo(session: SessionDep) -> WritingStyleRepository:
     return WritingStyleRepository(session)
 
@@ -106,6 +111,7 @@ def _admin_repo(session: SessionDep) -> AdminConfigRepository:
 
 # Annotated 类型别名，路由文件中直接使用这些类型注解
 ProjectRepoDep     = Annotated[ProjectRepository,      Depends(_project_repo)]
+CareerRepoDep      = Annotated[CareerRepository,       Depends(_career_repo)]
 OutlineRepoDep     = Annotated[OutlineRepository,      Depends(_outline_repo)]
 ChapterRepoDep     = Annotated[ChapterRepository,      Depends(_chapter_repo)]
 CharacterRepoDep   = Annotated[CharacterRepository,    Depends(_character_repo)]
